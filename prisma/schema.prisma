@@ -1,0 +1,390 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // Using PostgreSQL as per Professional Version requirement
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// Core Master Data (Admin Configurable)
+// ============================================
+
+// Templates for starting a design
+model HoseTemplate {
+  id                Int      @id @default(autoincrement())
+  name              String
+  boreSizeMin       Int      // e.g. -4
+  boreSizeMax       Int      // e.g. -32
+  hoseType          String   // e.g. R1AT
+  minWorkingPressure Int     // e.g. 150
+  minBendRadius     Int      // e.g. 100
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// Hose Dash Sizes (Admin configurable)
+model HoseDashSize {
+  id              Int      @id @default(autoincrement())
+  size            String   // -2, -3, -4, etc.
+  displayOrder    Int      @default(0)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Hose Types (Admin configurable)
+model HoseType {
+  id              Int      @id @default(autoincrement())
+  code            String   @unique // SAE 100R12, 1000/0300, etc.
+  name            String   // HP Hose, LP Hose, etc.
+  description     String?
+  displayOrder    Int      @default(0)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Fitting Standards (BSP, ORFS, METRIC, etc.)
+model FittingStandard {
+  id              Int      @id @default(autoincrement())
+  code            String   @unique // BSP, ORFS, METRIC, etc.
+  name            String
+  description     String?
+  displayOrder    Int      @default(0)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Fitting Shapes (Straight, 45°, 90°, etc.)
+model FittingShape {
+  id              Int      @id @default(autoincrement())
+  code            String   @unique // STRAIGHT, 45, 90, 45_LONG, CUSTOM
+  name            String   // Straight, 45°, 90°, 45° Long, Custom
+  angle           Int?     // 0, 45, 90, etc.
+  displayOrder    Int      @default(0)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Sleeve Types (Admin configurable)
+model SleeveType {
+  id              Int      @id @default(autoincrement())
+  code            String   @unique
+  name            String   // Burst Protection Sleeve, Fire Sleeve, etc.
+  description     String?
+  displayOrder    Int      @default(0)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Tag Marking Options (Admin configurable)
+model TagOption {
+  id              Int      @id @default(autoincrement())
+  code            String   @unique
+  name            String   // Yellow, Double Yellow, etc.
+  tagCount        Int      @default(1) // How many tags to place
+  description     String?
+  displayOrder    Int      @default(0)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Part Number Generation Rules
+model PartNumberRule {
+  id              Int      @id @default(autoincrement())
+  name            String
+  template        String   // Template string for part number generation
+  description     String?
+  isActive        Boolean  @default(true)
+  priority        Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// ============================================
+// Enhanced Hose Drawing Model (Consolidated)
+// ============================================
+
+// Project for organizing drawings
+model Project {
+  id              Int           @id @default(autoincrement())
+  name            String
+  description     String?
+  notes           String?       // Long-form notes for the project
+  createdBy       Int
+  creator         User          @relation("CreatedProjects", fields: [createdBy], references: [id])
+  isArchived      Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  drawings        HoseDrawing[]
+}
+
+// Sleeve configuration for a drawing
+model DrawingSleeve {
+  id              Int      @id @default(autoincrement())
+  drawingId       Int
+  drawing         HoseDrawing @relation(fields: [drawingId], references: [id], onDelete: Cascade)
+  sleeveTypeId    Int
+  coverageType    String   // FULL or CUSTOM
+  startReference  String?  // END_A or END_B (for custom)
+  offsetMm        Float?   // Offset from start reference
+  lengthMm        Float?   // Length of sleeve (for custom)
+  displayOrder    Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// The main Hose Drawing table
+model HoseDrawing {
+  id              Int      @id @default(autoincrement())
+  partNumber      String   @unique // Auto-generated
+  
+  // Hose Configuration
+  hoseDashSize    String
+  hoseTypeId      Int
+  
+  // End A Configuration
+  endADashSize    String
+  endAUseSameSize Boolean  @default(false)
+  endAFittingStd  String
+  endAFittingShape String
+  endAFittingSex  String   @default("FEMALE") // MALE or FEMALE
+  
+  // End B Configuration
+  endBDashSize    String
+  endBUseSameSize Boolean  @default(false)
+  endBFittingStd  String
+  endBFittingShape String
+  endBFittingSex  String   @default("FEMALE")
+  
+  // Phase Angle (only if both ends are non-straight)
+  phaseAngle      Int?
+  
+  // Hose Length
+  lengthMm        Float
+  lengthInch      Float?
+  
+  // Abrasion Protection
+  hasAbrasion     Boolean  @default(false)
+  sleeves         DrawingSleeve[]
+  
+  // Tag Marking
+  tagOptionId     Int?
+  
+  // Additional Notes
+  notes           String?
+  
+  // Drawing Data
+  drawingSvg      String?  // Generated SVG
+  drawingPdf      String?  // Generated PDF path
+  
+  // Approval Workflow
+  status          String   @default("DRAFT") // DRAFT, PENDING_APPROVAL, APPROVED, REJECTED
+  submittedForApprovalAt DateTime?
+  approvedByUserId Int?
+  approvedAt      DateTime?
+  rejectedByUserId Int?
+  rejectedAt      DateTime?
+  rejectionNote   String?
+  rejectionCount  Int      @default(0)
+  resubmissionCount Int    @default(0)
+  approvalNote    String?
+  
+  // Comment thread for approval process
+  comments        DrawingComment[]
+  approvalHistory DrawingApprovalHistory[]
+  
+  // Source tracking
+  source          String   @default("MANUAL") // MANUAL (created in app) or IMPORTED (from Excel)
+  importedAt      DateTime?
+  
+  // Metadata
+  createdBy       Int?
+  creator         User?    @relation("CreatedDrawings", fields: [createdBy], references: [id])
+  approver        User?    @relation("ApprovedDrawings", fields: [approvedByUserId], references: [id])
+  rejector        User?    @relation("RejectedDrawings", fields: [rejectedByUserId], references: [id])
+  
+  // Project Management
+  projectId       Int?
+  project         Project? @relation(fields: [projectId], references: [id])
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Inverse relations
+  physicalHoses   PhysicalHose[]
+}
+
+// Drawing Comments
+model DrawingComment {
+  id              Int      @id @default(autoincrement())
+  drawingId       Int
+  drawing         HoseDrawing @relation(fields: [drawingId], references: [id], onDelete: Cascade)
+  userId          Int
+  userName        String
+  userRole        String
+  type            String   // APPROVAL, REJECTION, NOTE
+  text            String
+  createdAt       DateTime @default(now())
+}
+
+// Drawing Approval History
+model DrawingApprovalHistory {
+  id              Int      @id @default(autoincrement())
+  drawingId       Int
+  drawing         HoseDrawing @relation(fields: [drawingId], references: [id], onDelete: Cascade)
+  action          String   // APPROVED, REJECTED
+  by              Int
+  byName          String
+  note            String?
+  createdAt       DateTime @default(now())
+}
+
+// ============================================
+// Pricing & Inventory Modules
+// ============================================
+
+// Suppliers
+model Supplier {
+  id              Int      @id @default(autoincrement())
+  name            String
+  code            String?  @unique
+  contactPerson   String?
+  email           String?
+  phone           String?
+  address         String?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  pricingRules    PricingRule[]
+}
+
+// Comprehensive Pricing Master
+model PricingRule {
+  id              Int      @id @default(autoincrement())
+  supplierId      Int?
+  supplier        Supplier? @relation(fields: [supplierId], references: [id])
+  
+  // Scope of Rule
+  ruleType        String   // HOSE, FITTING, ASSEMBLY, SLEEVE, TAG
+  
+  // Criteria (Nullable based on Type)
+  partType        String?  // For Fittings: "BSP", "ORFS"
+  partSize        String?  // "-4", "-8"
+  partCode        String?  // Specific Part Number match
+  
+  // Costs
+  costPrice       Float    @default(0)
+  currency        String   @default("USD")
+  
+  // Selling
+  marginPercent   Float    @default(30.0) // 30% default margin
+  fixedPrice      Float?   // Override calculated price
+  
+  isActive        Boolean  @default(true)
+  effectiveDate   DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Inventory / Physical Stock
+model PhysicalHose {
+  id              Int      @id @default(autoincrement())
+  // Link to a Drawing (if it's an assembled hose in stock)
+  // OR just raw material identification? 
+  // Requirement: "Stores hoses physically stocked in plant" -> Likely Assembled Hoses
+  hoseDrawingId   Int?
+  hoseDrawing     HoseDrawing? @relation(fields: [hoseDrawingId], references: [id])
+  
+  // Custom tracking if not linked to a drawing
+  partNumber      String
+  description     String?
+  
+  quantity        Int      @default(0)
+  minStockLevel   Int      @default(5)
+  location        String?  // "Bin A-12"
+  
+  status          String   // IN_STOCK, RESERVED, SCRAPPED
+  batchNumber     String?
+  manufactureDate DateTime?
+  expiryDate      DateTime?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// ============================================
+// Users & Role Management
+// ============================================
+
+model User {
+  id              Int      @id @default(autoincrement())
+  username        String   @unique // Login username
+  password        String   // Hashed password
+  name            String   // Display name
+  email           String?  // Optional email
+  role            String   // SUPER_ADMIN, ADMIN, DESIGNER, COLLABORATOR
+  isActive        Boolean  @default(true)
+  createdBy       Int?     // Who created this user
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  lastLogin       DateTime?
+  auditLogs       AuditLog[]
+  notifications   Notification[]
+  rolePermissions RolePermission[]
+  
+  // Relations for tracking who created drawings
+  createdDrawings HoseDrawing[] @relation("CreatedDrawings")
+  approvedDrawings HoseDrawing[] @relation("ApprovedDrawings")
+  rejectedDrawings HoseDrawing[] @relation("RejectedDrawings")
+  
+  // Relations for projects
+  createdProjects Project[] @relation("CreatedProjects")
+}
+
+// Granular Permissions for Roles
+model RolePermission {
+  id              Int      @id @default(autoincrement())
+  userId          Int?     // Permission for specific user
+  user            User?    @relation(fields: [userId], references: [id])
+  role            String?  // Permission for a role (e.g., "DESIGNER")
+  
+  resource        String   // "PRICING", "INVENTORY", "USER_MANAGEMENT"
+  action          String   // "READ", "WRITE", "DELETE", "APPROVE"
+  isAllowed       Boolean  @default(true)
+  
+  createdAt       DateTime @default(now())
+}
+
+// Audit logs
+model AuditLog {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  user            User     @relation(fields: [userId], references: [id])
+  action          String   // Created, Modified, Deleted, etc.
+  tableName       String
+  recordId        Int
+  description     String?
+  timestamp       DateTime @default(now())
+}
+
+// Notifications
+model Notification {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type            String   // APPROVAL, REJECTION, SYSTEM
+  message         String
+  read            Boolean  @default(false)
+  createdAt       DateTime @default(now())
+}

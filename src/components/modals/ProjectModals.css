@@ -1,0 +1,84 @@
+/* Project Modal Styles */
+.project-modal {
+  max-width: 500px;
+  width: 90%;
+}
+
+.project-modal .form-group {
+  margin-bottom: 20px;
+}
+
+.project-modal label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.project-modal label .required {
+  color: #e74c3c;
+  margin-left: 4px;
+}
+
+.project-modal input[type="text"],
+.project-modal textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.project-modal input[type="text"]:focus,
+.project-modal textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.project-modal textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.project-modal .btn-cancel {
+  background: #95a5a6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.project-modal .btn-cancel:hover:not(:disabled) {
+  background: #7f8c8d;
+}
+
+.project-modal .btn-submit {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project-modal .btn-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.project-modal .btn-submit:disabled,
+.project-modal .btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

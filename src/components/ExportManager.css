@@ -1,0 +1,209 @@
+.export-manager {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.export-manager h2 {
+  margin-top: 0;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.export-section {
+  background: white;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.export-section h3 {
+  margin-top: 0;
+  color: #282c34;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.export-controls .form-group {
+  margin-bottom: 20px;
+}
+
+.export-controls .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #555;
+}
+
+.export-controls .form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.export-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.export-buttons button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  flex: 1;
+  min-width: 150px;
+}
+
+.pdf-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.pdf-btn:hover:not(:disabled) {
+  background-color: #d32f2f;
+}
+
+.image-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.image-btn:hover:not(:disabled) {
+  background-color: #388E3C;
+}
+
+.excel-btn {
+  background-color: #4a90e2;
+  color: white;
+}
+
+.excel-btn:hover:not(:disabled) {
+  background-color: #357abd;
+}
+
+.export-buttons button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.export-info {
+  background: white;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.export-info h3 {
+  margin-top: 0;
+  color: #282c34;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.formats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.format-card {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 25px;
+  text-align: center;
+  border: 1px solid #eee;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.format-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.format-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+
+.format-icon.pdf {
+  background-color: #f44336;
+}
+
+.format-icon.image {
+  background-color: #4CAF50;
+}
+
+.format-icon.excel {
+  background-color: #4a90e2;
+}
+
+.format-card h4 {
+  margin: 0 0 15px 0;
+  color: #282c34;
+}
+
+.format-card p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.format-card ul {
+  text-align: left;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.format-card li {
+  margin-bottom: 8px;
+  color: #555;
+  font-size: 13px;
+}
+
+.error-message {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.success-message {
+  background-color: #e8f5e9;
+  color: #388e3c;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .export-buttons {
+    flex-direction: column;
+  }
+  
+  .export-buttons button {
+    width: 100%;
+  }
+  
+  .formats-grid {
+    grid-template-columns: 1fr;
+  }
+}

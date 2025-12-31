@@ -1,0 +1,80 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+
+# Production
+/build
+/dist
+/out
+
+# Misc
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Electron
+/release/
+/app/dist/
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+prisma/hosepro.db
+prisma/hosepro.db-journal
+
+# Logs
+logs/
+*.log
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.tmp
+
+# Package manager
+package-lock.json.bak
+yarn.lock.bak
+
+# Build artifacts
+*.tsbuildinfo
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local configuration
+config.local.js
+config.local.json

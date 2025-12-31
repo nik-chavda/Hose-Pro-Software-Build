@@ -1,0 +1,133 @@
+{
+  "templateName": "BSPP Female Straight to 90° Swivel Template",
+  "templateCode": "BSPP-ST-90-FEM-SWIV",
+  "description": "High pressure hose assembly with BSPP female swivel fittings - straight to 90 degree configuration",
+  "category": "Industrial Hydraulic",
+  
+  "hoseConfiguration": {
+    "hoseType": "1000/0300",
+    "hoseTypeName": "HP Hose",
+    "dashSize": "-8",
+    "maxWorkingPressure": 4100,
+    "pressureUnit": "PSI",
+    "innerDiameter": 0.5,
+    "diameterUnit": "inch",
+    "lengthMm": 15240,
+    "lengthInch": 600,
+    "lengthUnit": "inch",
+    "hoseStandard": "100R12"
+  },
+  
+  "endAConfiguration": {
+    "endLabel": "Left End",
+    "dashSize": "-8",
+    "useSameAsHoseDash": true,
+    "fittingStandard": "BSPP",
+    "fittingStandardName": "British Standard Parallel Pipe",
+    "fittingShape": "STRAIGHT",
+    "fittingShapeName": "Straight",
+    "fittingSex": "FEMALE",
+    "threadSize": "1/2\"-14",
+    "hasSwivel": true,
+    "series": "Generic",
+    "brand": "Generic"
+  },
+  
+  "endBConfiguration": {
+    "endLabel": "Right End",
+    "dashSize": "-8",
+    "useSameAsHoseDash": true,
+    "fittingStandard": "BSPP",
+    "fittingStandardName": "British Standard Parallel Pipe",
+    "fittingShape": "90",
+    "fittingShapeName": "90°",
+    "fittingSex": "FEMALE",
+    "threadSize": "1/2\"-14",
+    "hasSwivel": true,
+    "series": "Generic",
+    "brand": "Generic"
+  },
+  
+  "phaseAngle": null,
+  "phaseAngleNote": "Not required - one end is straight",
+  
+  "abrasionProtection": {
+    "hasAbrasion": false,
+    "sleeves": []
+  },
+  
+  "tagMarking": {
+    "tagOption": null,
+    "tagOptionName": null
+  },
+  
+  "additionalNotes": "Max working pressure: 4100 PSI\nLength (overall): 600 inch\nConsult with the manufacturer for the most up-to-date technical specifications.",
+  
+  "billOfMaterials": [
+    {
+      "item": 1,
+      "qty": "50 ft",
+      "partNumber": "100R12-8",
+      "description": "HOSE, #8 100R12"
+    },
+    {
+      "item": 2,
+      "qty": 1,
+      "partNumber": "8-8-BSPP--female-swivel--",
+      "description": "FITTING, #8 FEMALE BSPP SWIVEL, #8 HOSE, Generic SERIES"
+    },
+    {
+      "item": 3,
+      "qty": 1,
+      "partNumber": "8-8-BSPP-90-female-swivel--",
+      "description": "FITTING, #8 FEMALE BSPP 90 SWIVEL, #8 HOSE, Generic SERIES"
+    }
+  ],
+  
+  "partNumberGeneration": {
+    "generatedPartNumber": "332/L5566",
+    "format": "Custom format based on specifications",
+    "components": {
+      "hoseType": "1000/0300",
+      "dashSize": "8",
+      "endAType": "BSPP-STRAIGHT-FEMALE",
+      "endBType": "BSPP-90-FEMALE",
+      "length": "600"
+    }
+  },
+  
+  "technicalDrawing": {
+    "overallLength": 600,
+    "lengthUnit": "inch",
+    "drawingItems": [
+      {
+        "itemNumber": 1,
+        "component": "End A Fitting",
+        "position": "Left"
+      },
+      {
+        "itemNumber": 2,
+        "component": "Hose Assembly",
+        "position": "Center"
+      },
+      {
+        "itemNumber": 3,
+        "component": "End B Fitting",
+        "position": "Right"
+      }
+    ]
+  },
+  
+  "metadata": {
+    "createdBy": "Template Generator",
+    "createdDate": "2025-12-21",
+    "version": "1.0",
+    "status": "active",
+    "applicationArea": "Industrial Hydraulic Systems",
+    "commonUses": [
+      "High pressure hydraulic applications",
+      "Industrial machinery",
+      "Mobile equipment hydraulics"
+    ]
+  }
+}

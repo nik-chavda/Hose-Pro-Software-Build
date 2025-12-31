@@ -1,0 +1,96 @@
+{
+  "name": "hose-pro",
+  "version": "1.0.0",
+  "description": "Hydraulic Hose Design & Inventory Desktop Software",
+  "main": "electron/main.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently --kill-others \"cross-env BROWSER=none react-scripts start\" \"wait-on http://localhost:3000 && electron .\"",
+    "prod": "cross-env NODE_ENV=production electron .",
+    "electron-start": "electron .",
+    "react-start": "react-scripts start",
+    "build": "react-scripts build",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "author": "Hose Pro Team",
+  "license": "MIT",
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "dependencies": {
+    "@prisma/client": "^5.10.2",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "electron-is-dev": "^2.0.0",
+    "electron-updater": "^6.6.2",
+    "file-saver": "^2.0.5",
+    "jspdf": "^3.0.4",
+    "jspdf-autotable": "^5.0.2",
+    "nodemailer": "^7.0.12",
+    "prisma": "^5.10.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0",
+    "cross-env": "^10.1.0",
+    "electron": "^21.0.0",
+    "electron-builder": "^23.6.0",
+    "react-scripts": "^5.0.1",
+    "wait-on": "^6.0.1"
+  },
+  "build": {
+    "appId": "com.hosepro.desktop",
+    "productName": "Hose Pro",
+    "extends": null,
+    "files": [
+      "build/**/*",
+      "electron/**/*",
+      "prisma/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "prisma",
+        "to": "prisma"
+      }
+    ],
+    "directories": {
+      "buildResources": "public",
+      "output": "dist"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "nik-chavda",
+        "repo": "hose-pro",
+        "private": true
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon.png",
+      "publish": [
+        "github"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
